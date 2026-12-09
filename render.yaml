@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: chatinlove-resume-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CHATINLOVE_API_BASE_URL
+        value: https://chartinlovebackend.onrender.com
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: DATABASE_URL
+        fromDatabase:
+          name: resume-bot-db
+          property: connectionString
+      - key: CHATINLOVE_BOT_TOKEN
+        sync: false
+      - key: BOT_WEBHOOK_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: BOT_USER_ID
+        value: f4a6044c-ac44-4885-bb82-b083854ecef7
+
+databases:
+  - name: resume-bot-db
+    plan: free
