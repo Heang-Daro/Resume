@@ -21,7 +21,9 @@ function isDuplicate(updateId) {
 
 function logIntegrationError(error, message, operation, updateId) {
   logger.error({
-    err: error,
+    error: error?.message,
+    errorCode: error?.code,
+    stack: error?.stack,
     operation,
     updateId,
     status: error?.response?.status,
