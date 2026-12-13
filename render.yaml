@@ -13,8 +13,8 @@ services:
       # the Render dashboard if the backend service uses a different hostname.
       - key: CHATINLOVE_API_BASE_URL
         value: https://chartinlovebackend.onrender.com
-      - key: OPENAI_MODEL
-        value: gpt-4.1-mini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
       - key: DATABASE_URL
         fromDatabase:
           name: resume-bot-db
@@ -23,7 +23,7 @@ services:
         sync: false
       - key: BOT_WEBHOOK_SECRET
         sync: false
-      - key: OPENAI_API_KEY
+      - key: GEMINI_API_KEY
         sync: false
       - key: BOT_USER_ID
         value: f4a6044c-ac44-4885-bb82-b083854ecef7
