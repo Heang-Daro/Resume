@@ -22,13 +22,13 @@ Protect user privacy and do not ask for passwords, payment details, or national 
 
 const THAI_SCRIPT_REGEX = /[\u0E00-\u0E7F]/u;
 
-function preferredLanguage(text) {
+export function preferredLanguage(text) {
   const khmerCount = (text.match(/[\u1780-\u17FF]/gu) || []).length;
   const latinCount = (text.match(/[A-Za-z]/gu) || []).length;
   return khmerCount > latinCount ? 'Khmer' : 'English';
 }
 
-function safeFallback(language) {
+export function containsThaiScript(text) {\n  return THAI_SCRIPT_REGEX.test(text);\n}\n\nfunction safeFallback(language) {
   return language === 'Khmer'
     ? 'សូមអភ័យទោស ខ្ញុំមិនអាចរៀបចំចម្លើយបានត្រឹមត្រូវនៅពេលនេះទេ។ សូមសាកល្បងម្ដងទៀត។'
     : 'Sorry, I could not prepare a reliable response in English right now. Please try again.';
@@ -56,7 +56,7 @@ export async function generateResumeReply(message, conversationContext = '') {
   if (!reply) return safeFallback(language);
 
   // Enforce the no-Thai requirement in code as well as in the model instructions.
-  if (THAI_SCRIPT_REGEX.test(reply)) {
+  if (containsThaiScript(reply)) {
     const repairInstruction = \`\${SYSTEM_PROMPT}
 
 The previous draft violated the script policy by containing Thai script.
