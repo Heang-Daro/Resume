@@ -4,15 +4,16 @@ AI-powered CV/Resume assistant for ChatInLove. Supports Khmer and English.
 
 ## Stack
 - Node.js 22+, Express 5
-- OpenAI Responses API
+- Google Gemini API via the official `@google/genai` SDK
 - ChatInLove Bot API
 - Render Web Service
 
 ## Local setup
 1. Install Node.js 22 or newer.
-2. Create a local `.env` file with `CHATINLOVE_BOT_TOKEN`, `OPENAI_API_KEY`, and optional configuration values. Never commit this file.
+2. Create a local `.env` file with `CHATINLOVE_BOT_TOKEN`, `GEMINI_API_KEY`, and optional configuration values. Never commit this file.
 3. Set `CHATINLOVE_BOT_TOKEN` to a newly rotated bot token.
-4. Run `npm install`, then `npm run dev`.
+4. Optionally set `GEMINI_MODEL`; the default is `gemini-3.5-flash-lite`.
+5. Run `npm install`, then `npm run dev`.
 
 Health check: `GET /health`
 Webhook endpoint: `POST /webhook/chatinlove`
@@ -20,7 +21,7 @@ Webhook endpoint: `POST /webhook/chatinlove`
 ## Render deployment
 1. Connect this repository to Render.
 2. Create a Blueprint deployment and review `render.yaml`, or create a Node Web Service.
-3. Set secrets in Render Environment: `CHATINLOVE_BOT_TOKEN`, `OPENAI_API_KEY`, and optionally `BOT_WEBHOOK_SECRET`.
+3. Set secrets in Render Environment: `CHATINLOVE_BOT_TOKEN`, `GEMINI_API_KEY`, and optionally `BOT_WEBHOOK_SECRET`.
 4. Deploy and verify `https://YOUR-SERVICE.onrender.com/health`.
 5. Configure ChatInLove webhook URL: `https://YOUR-SERVICE.onrender.com/webhook/chatinlove`.
 
