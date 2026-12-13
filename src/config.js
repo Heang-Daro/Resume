@@ -2,7 +2,7 @@ import 'dotenv/config';
 
 const required = ['CHATINLOVE_BOT_TOKEN', 'GEMINI_API_KEY'];
 for (const key of required) {
-  if (!process.env[key]) throw new Error(\`Missing required environment variable: \${key}\`);
+  if (!process.env[key]) throw new Error('Missing required environment variable: ' + key);
 }
 
 const configuredBaseUrl = process.env.CHATINLOVE_API_BASE_URL
