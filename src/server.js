@@ -40,7 +40,8 @@ const server = app.listen(config.port, () => {
     })
     .catch(error => {
       logger.error({
-        err: error,
+        error: error?.message,
+        errorCode: error?.code,
         status: error?.response?.status,
         responseData: error?.response?.data,
         chatInLoveApiBaseUrl: config.chatInLoveBaseUrl
