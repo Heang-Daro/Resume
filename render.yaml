@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # Existing ChatInLove Render service hostname. Override this value in
+      # the Render dashboard if the backend service uses a different hostname.
       - key: CHATINLOVE_API_BASE_URL
         value: https://chartinlovebackend.onrender.com
       - key: OPENAI_MODEL
