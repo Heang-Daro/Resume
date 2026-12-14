@@ -6,13 +6,13 @@ for (const key of required) {
 }
 
 const configuredBaseUrl = process.env.CHATINLOVE_API_BASE_URL
-  || 'https://chartinlovebackend.onrender.com';
+  || 'https://api.in-love.workers.dev';
 
 export const config = {
   port: Number(process.env.PORT || 3000),
   nodeEnv: process.env.NODE_ENV || 'development',
   logLevel: process.env.LOG_LEVEL || 'info',
-  // Keep the configured Render hostname, but allow an environment override and
+  // Keep the configured ChatInLove API hostname, but allow an environment override and
   // remove any number of trailing slashes to make Axios URL joining predictable.
   chatInLoveBaseUrl: configuredBaseUrl.trim().replace(/\/+$/, ''),
   chatInLoveBotToken: process.env.CHATINLOVE_BOT_TOKEN,
