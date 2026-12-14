@@ -9,10 +9,9 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      # Existing ChatInLove Render service hostname. Override this value in
-      # the Render dashboard if the backend service uses a different hostname.
+      # Current ChatInLove API base URL.
       - key: CHATINLOVE_API_BASE_URL
-        value: https://chartinlovebackend.onrender.com
+        value: https://api.in-love.workers.dev
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       - key: DATABASE_URL
