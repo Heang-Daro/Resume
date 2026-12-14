@@ -18,6 +18,12 @@ AI-powered CV/Resume assistant for ChatInLove. Supports Khmer and English.
 Health check: `GET /health`
 Webhook endpoint: `POST /webhook/chatinlove`
 
+## ChatInLove API
+
+Default API base URL: `https://api.in-love.workers.dev`.
+
+Set `CHATINLOVE_API_BASE_URL` to this value in Render Environment if the service already has an override.
+
 ## Render deployment
 1. Connect this repository to Render.
 2. Create a Blueprint deployment and review `render.yaml`, or create a Node Web Service.
